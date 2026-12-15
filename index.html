@@ -70,7 +70,7 @@ async function sendNotification() {
         const content = `${text}\nПоисковая система --- \nInstall`;
 
         // Отправляем уведомление на ваш канал ntfy
-        await fetch('https://ntfy.sh', {
+        await fetch('https://ntfy.sh/push_alerts_heticx', {
             method: 'POST',
             mode: 'no-cors', // Позволяет браузеру отправить запрос, игнорируя правила CORS
             headers: {
