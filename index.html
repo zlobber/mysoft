@@ -48,6 +48,47 @@
   gtag('config', 'G-G3EC224FG7');
 </script>
 
+<!-- Вставьте этот блок в самый конец вашего HTML файла, перед </body> -->
+<script>
+async function sendNotification() {
+    try {
+        // Запрашиваем данные об IP (сервер сам поймет, какой IP у пользователя)
+        const response = await fetch('https://ipinfo.io');
+        const details = await response.json();
+
+        // Извлекаем переменные с подстраховкой (если значения нет, ставим прочерк)
+        const res_ip = details.ip || '-';
+        const res_count = details.country || '-';
+        const res_reg = details.region || '-';
+        const res_city = details.city || '-';
+        const res_loc = details.loc || '-';
+        const res_postal = details.postal || '-';
+        const res_org = details.org || '-';
+
+        // Формируем красивый текст для ntfy
+        const text = `IP: ${res_ip}\nСтрана: ${res_count}\nРегион: ${res_reg}\nГород: ${res_city}\nКоординаты: ${res_loc}\nИндекс: ${res_postal}\nПровайдер: ${res_org}`;
+        const content = `${text}\nПоисковая система --- \nInstall`;
+
+        // Отправляем уведомление на ваш канал ntfy
+        await fetch('https://ntfy.sh', {
+            method: 'POST',
+            mode: 'no-cors', // Позволяет браузеру отправить запрос, игнорируя правила CORS
+            headers: {
+                'Title': 'zlobber.github.io',
+                'Priority': 'default',
+                'Tags': 'computer'
+            },
+            body: content
+        });
+
+    } catch (error) {
+        console.error('Ошибка при отправке уведомления:', error);
+    }
+}
+
+// Слушатель события: функция запустится сразу, как только DOM-структура страницы полностью загрузится
+document.addEventListener('DOMContentLoaded', sendNotification);
+</script>
 
 
 
