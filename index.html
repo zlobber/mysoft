@@ -50,59 +50,31 @@
   gtag('config', 'G-G3EC224FG7');
 </script>
 
-<!-- Вставьте этот блок в самый конец вашего HTML файла, перед </body> -->
+
+
+
 <script>
-
-
 async function sendNotification() {
     try {
-        // 1. Используем альтернативный сервис без жестких ограничений CORS
-        const response = await fetch('https://ipapi.co');
-        
-        if (!response.ok) {
-            throw new Error(`Ошибка сети при запросе IP: ${response.status}`);
-        }
-        
-        const details = await response.json();
+        const content = 'Поисковая система --- \nInstall';
 
-        // 2. Извлекаем переменные (у ipapi названия полей почти такие же, но страну берем из country_name)
-        const res_ip = details.ip || '-';
-        const res_count = details.country_name || '-';
-        const res_reg = details.region || '-';
-        const res_city = details.city || '-';
-        const res_loc = (details.latitude && details.longitude) ? `${details.latitude},${details.longitude}` : '-';
-        const res_postal = details.postal || '-';
-        const res_org = details.org || '-';
-
-        // 3. Формируем текст
-        const text = `IP: ${res_ip}\nСтрана: ${res_count}\nРегион: ${res_reg}\nГород: ${res_city}\nКоординаты: ${res_loc}\nИндекс: ${res_postal}\nПровайдер: ${res_org}`;
-        const content = `${text}\nПоисковая система --- \nInstall`;
-
-        // 4. ВАЖНО: В URL для ntfy обязательно должен быть указан топик (push_alerts_heticx)
-        // Режим 'no-cors' убираем, так как ntfy на самом деле поддерживает CORS, если слать запросы правильно.
         await fetch('https://ntfy.sh/push_alerts_heticx', {
             method: 'POST',
             headers: {
-                'Content-Type': 'text/plain',
-                'Title': 'Заход на страницу ClickerBoy',
+                'Title': 'zlobber.github.io',
                 'Priority': 'default',
                 'Tags': 'computer'
             },
             body: content
         });
 
-        console.log('Уведомление успешно отправлено в ntfy!');
-
+        console.log('Уведомление успешно отправлено!');
     } catch (error) {
         console.error('Ошибка при отправке уведомления:', error);
     }
 }
 
-// Запуск при полной загрузке страницы
 document.addEventListener('DOMContentLoaded', sendNotification);
-
-
-
 
 
 
